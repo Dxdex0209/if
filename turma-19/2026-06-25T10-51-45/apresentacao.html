@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looma - Apresentação PAP</title>
+    <!-- Tailwind CSS (CDN para facilidade) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #09090b 0%, #1e1b4b 50%, #312e81 100%);
+            color: #fff;
+            height: 100vh;
+        }
+
+        /* Efeito de Vidro (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Neon Text Glow */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5), 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Slide Transitions */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        /* Background Animated Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(139, 92, 246, 0.4);
+            top: -100px;
+            left: -100px;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(56, 189, 248, 0.2);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 40px); }
+        }
+    </style>
+</head>
+<body class="relative text-white selection:bg-purple-500 selection:text-white">
+
+    <!-- Orbs de Fundo -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Navegação / Contadores -->
+    <div class="fixed top-6 right-8 z-50 flex items-center space-x-4">
+        <button onclick="prevSlide()" class="p-2 rounded-full glass-panel hover:bg-white/10 transition-colors text-gray-300 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <span id="slide-counter" class="text-lg font-semibold tracking-widest text-purple-200">1 / 12</span>
+        <button onclick="nextSlide()" class="p-2 rounded-full glass-panel hover:bg-white/10 transition-colors text-gray-300 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+
+    <!-- Container de Slides -->
+    <div id="presentation">
+        
+        <!-- Slide 1: Capa -->
+        <section class="slide active">
+            <div class="glass-panel rounded-3xl p-16 w-[90%] max-w-5xl text-center relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-600 rounded-full blur-3xl opacity-30"></div>
+                <h2 class="text-xl text-purple-400 font-semibold tracking-widest uppercase mb-4">Prova de Aptidão Profissional</h2>
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 neon-text">LOOMA</h1>
+                <p class="text-2xl md:text-3xl text-gray-300 font-light mb-12">Plataforma de Educação e Avaliação Inteligente</p>
+                <div class="inline-flex flex-col items-center border-t border-purple-500/30 pt-8">
+                    <p class="text-xl font-medium text-white/90">Leonardo Porto</p>
+                    <p class="text-purple-300/60 tracking-wider">2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Motivação -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl text-center">
+                <h2 class="text-4xl font-bold mb-8 neon-text">Porquê o Looma? (Motivação)</h2>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto mb-10 leading-relaxed">
+                    Identifiquei uma enorme sobrecarga administrativa sobre os professores, especificamente no tempo gasto com as correções de testes e tarefas.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">⏱️</div>
+                        <h3 class="text-xl font-bold text-red-400 mb-2">Falta de Tempo</h3>
+                        <p class="text-sm text-gray-400">Tempo que os docentes poderiam usar em aulas é devorado por atividades burocráticas.</p>
+                    </div>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">📚</div>
+                        <h3 class="text-xl font-bold text-yellow-400 mb-2">Feedback Lento</h3>
+                        <p class="text-sm text-gray-400">O aluno, muitas vezes, não aprende com o erro por receber as avaliações com semanas de atraso.</p>
+                    </div>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">🤖</div>
+                        <h3 class="text-xl font-bold text-green-400 mb-2">Oportunidade</h3>
+                        <p class="text-sm text-gray-400">Com a revolução da IA via LLMs, era o timing perfeito para automatizar e criar assistentes valiosos num ambiente seguro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Introdução -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h2 class="text-5xl font-bold mb-8 neon-text">O que é o <span class="text-purple-400">Looma?</span></h2>
+                    <p class="text-xl text-gray-300 leading-relaxed mb-6">
+                        Uma plataforma abrangente concebida para modernizar o ensino, combater as referidas limitações de tempo e acelerar a aprendizagem.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-l-purple-500">
+                        <h3 class="text-xl font-bold mb-2">Gestão Completa</h3>
+                        <p class="text-gray-400">Toda a interação de Turmas e Tarefas gerida num único painel ágil.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl border-l-4 border-l-blue-500">
+                        <h3 class="text-xl font-bold mb-2">Avaliação Inteligente</h3>
+                        <p class="text-gray-400">Avaliação por IA providencia notas imediatas e conselhos formativos e construtivos em segundos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Planeamento -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl">
+                <h2 class="text-4xl font-bold mb-8 text-center neon-text">Metodologia e Organização</h2>
+                <div class="relative">
+                    <div class="absolute left-1/2 -ml-0.5 w-1 h-full bg-purple-500/30"></div>
+                    <div class="space-y-8 relative">
+                        <!-- Step 1 -->
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-5/12 text-right pr-8">
+                                <h3 class="text-xl font-bold text-white mb-1">1. Levantamento de Requisitos e Design</h3>
+                                <p class="text-gray-400 text-sm">Estruturação da base de dados e definição da interface Web, com forte inspiração no design do Microsoft Teams.</p>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-purple-500 absolute left-1/2 -ml-4 border-4 border-[#09090b]"></div>
+                            <div class="w-5/12 pl-8"></div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-5/12 pr-8"></div>
+                            <div class="w-8 h-8 rounded-full bg-blue-500 absolute left-1/2 -ml-4 border-4 border-[#09090b]"></div>
+                            <div class="w-5/12 pl-8">
+                                <h3 class="text-xl font-bold text-white mb-1">2. Desenvolvimento do MVP</h3>
+                                <p class="text-gray-400 text-sm">Construção do Backend em Python (FastAPI), das bases do Front-End e as lógicas de sessão Login/Registo.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="flex items-center justify-between w-full">
+                            <div class="w-5/12 text-right pr-8">
+                                <h3 class="text-xl font-bold text-white mb-1">3. Integração do Motor de IA</h3>
+                                <p class="text-gray-400 text-sm">Ligação e refinamento dos Prompts para garantir a avaliação fidedigna a escalas de 0 a 20 através da API da OpenAI.</p>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-green-500 absolute left-1/2 -ml-4 border-4 border-[#09090b]"></div>
+                            <div class="w-5/12 pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Arquitetura -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl">
+                <h2 class="text-4xl font-bold mb-10 text-center neon-text">Arquitetura & Tecnologias</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">🐍</div>
+                        <h3 class="text-xl font-bold text-purple-300 mb-2">Backend</h3>
+                        <p class="text-sm text-gray-400">Python + FastAPI para alta performance, rotas rápidas e robustas.</p>
+                    </div>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">🎨</div>
+                        <h3 class="text-xl font-bold text-blue-300 mb-2">Frontend</h3>
+                        <p class="text-sm text-gray-400">HTML / Jinja2 com TailwindCSS (aplicando as metodologias UI/UX adequadas).</p>
+                    </div>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5">
+                        <div class="text-4xl mb-4">🗄️</div>
+                        <h3 class="text-xl font-bold text-green-300 mb-2">Dados</h3>
+                        <p class="text-sm text-gray-400">SQLite (para o isolamento da Demo) modularizado para eventual adoção de MySQL Server.</p>
+                    </div>
+                    <div class="bg-black/30 p-8 rounded-2xl border border-white/5 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-blue-600/20"></div>
+                        <div class="text-4xl mb-4 relative z-10">🧠</div>
+                        <h3 class="text-xl font-bold text-fuchsia-300 mb-2 relative z-10">Motor IA</h3>
+                        <p class="text-sm text-gray-400 relative z-10">Integração base com LLM (OpenAI/GPT) para análise e semântica textual avançada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: IA -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl flex items-center gap-12">
+                <div class="flex-1">
+                    <h2 class="text-4xl font-bold mb-6 neon-text">A Inovação: Avaliação Potenciada por IA</h2>
+                    <ul class="space-y-6 text-lg text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-purple-400 mr-3 mt-1">✓</span>
+                            <span><strong>Eficiência Computacional:</strong> Correção estruturada em tempo nulo comparada com horas consumidas ao longo do ano num ambiente manual.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-400 mr-3 mt-1">✓</span>
+                            <span><strong>Critério e Tolerância:</strong> A flexibilidade de avaliar não só as respostas 100% corretas, mas o mérito aproximado de forma justa, atribuindo uma avaliação formativa correta.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-400 mr-3 mt-1">★</span>
+                            <span><strong>Papel Orientador (Feedback):</strong> A IA assume um papel de explicador, garantindo o esclarecimento de dúvidas e incentivando a evolução ao não fornecer apenas "nota" e sim "motivo".</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-gray-400 mr-3 mt-1">⚠️</span>
+                            <span><strong>Salvaguarda:</strong> Total primazia do fator humano. Substituição manual de notas e decisões finais, à inteira discrição do educador.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Desafios -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl">
+                <h2 class="text-4xl font-bold mb-8 text-center neon-text">Desafios Encontrados & Soluções</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-black/30 p-6 rounded-2xl border border-red-500/20">
+                        <h3 class="text-lg font-bold text-red-400 mb-2 flex items-center gap-2">⚠️ Confinamento Contextual da IA</h3>
+                        <p class="text-sm text-gray-300 mb-3 block"><strong>Desafio:</strong> Inicialmente, a IA gerava avaliações e outputs formatados de forma aleatória e com alucinações nas correções sem rigor.</p>
+                        <p class="text-sm text-green-300"><strong>Solução:</strong> Refinação extensiva no Prompt Engineering (System Prompts). Ensinamento exato ao modelo para nunca sair do seu papel de "avaliador", impondo que apenas devia retornar o Output exigido.</p>
+                    </div>
+                    <div class="bg-black/30 p-6 rounded-2xl border border-red-500/20">
+                        <h3 class="text-lg font-bold text-red-400 mb-2 flex items-center gap-2">⚠️ Performance e Escalabilidade</h3>
+                        <p class="text-sm text-gray-300 mb-3 block"><strong>Desafio:</strong> Fazer múltiplos requests assíncronos poderia quebrar a UI causando bloqueios ao utilizador após as submissões das tarefas dependendo da latência do Backend.</p>
+                        <p class="text-sm text-green-300"><strong>Solução:</strong> Criação de sistema de tratamento de erros global via APIs assíncronas do lado do Python FastAPI garantindo fluidez e notificação de loading state da UI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Custos e Viabilidade -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl text-center">
+                <h2 class="text-4xl font-bold mb-6 neon-text">Viabilidade Funcional & Económica</h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto">Para um sistema avançado poder garantir a sustentabilidade estrutural do negócio ou da escola necessita de mitigação inteligente de custos.</p>
+                <div class="flex justify-center gap-8">
+                    <div class="glass-panel p-6 rounded-2xl w-64 border-l-4 border-emerald-500 text-left">
+                        <h4 class="text-lg font-bold text-white mb-2">Custos Controlados API</h4>
+                        <p class="text-xs text-gray-400">Implementação de contadores para prevenir spam de tokens. Utilização de modelos intermédios em vez os mais pesados de forma manter custos marginais extremamente baixíssimos (assente na arquitetura de limitação transacional).</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl w-64 border-l-4 border-blue-500 text-left">
+                        <h4 class="text-lg font-bold text-white mb-2">Hosting Leve e Autónomo</h4>
+                        <p class="text-xs text-gray-400">O facto da Backend do Looma ser gerida baseada num framework ultraleve, corta exigências robustas de processamento hardware no lado das máquinas e servidores na nuvem.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Dashboards -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl">
+                <h2 class="text-4xl font-bold mb-10 text-center neon-text">Decisões baseadas em Dados</h2>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="glass-panel p-8 rounded-2xl relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-purple-300 mb-4 border-b border-white/10 pb-4">Visão do Professor</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li>• Acompanhamento das notas e médias da turma num só ecrã.</li>
+                            <li>• Visão clara sobre quem entregou as tarefas e quem está pendente.</li>
+                            <li>• Rapidez ao decidir se é preciso repetir uma matéria.</li>
+                        </ul>
+                    </div>
+                    <div class="glass-panel p-8 rounded-2xl relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-blue-300 mb-4 border-b border-white/10 pb-4">Visão do Aluno</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li>• Motivação visual atestada através de gamificação e da métricas próprias.</li>
+                            <li>• Overview imediato garantindo noção limpa de "concluído versus pendente" ajudando imenso no controlo da ansiedade temporal exigida.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Design Premium e Mural -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-12 w-[90%] max-w-5xl text-center">
+                <h2 class="text-4xl font-bold mb-6 neon-text">Ambiente Premium & Comunicação</h2>
+                <p class="text-lg text-gray-300 mb-10 mx-auto">Usabilidade é o garante final de adesão. Plataformas de ensino obsoletas inibem a utilização. Por consequência, a arquitetura visual seguiu um paradigma de Web App moderna.</p>
+                <div class="flex justify-center gap-6">
+                    <span class="px-6 py-2 border border-purple-500/20 bg-purple-500/10 text-purple-300 font-semibold rounded">Neon-Dark Theme</span>
+                    <span class="px-6 py-2 border border-blue-500/20 bg-blue-500/10 text-blue-300 font-semibold rounded">Glassmorphism UI</span>
+                </div>
+                <div class="mt-8 relative w-2/3 mx-auto glass-panel p-6 rounded-2xl text-left border-l-4 border-indigo-500">
+                    <h4 class="text-xl font-bold text-white mb-2">Mural Integrado de Turma</h4>
+                    <p class="text-sm text-gray-400">Canal exclusivo embutido de conversação. Elimina total necessidade de as turmas terem que recorrer a grupos desregulados no WhatsApp para o suporte oficial entre discente e docente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Demo -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-16 w-[90%] max-w-4xl text-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-purple-600/10 group-hover:bg-purple-600/20 transition-colors duration-500"></div>
+                <div class="text-6xl mb-6">💻</div>
+                <h2 class="text-5xl font-bold mb-4 neon-text">Demonstração ao Vivo</h2>
+                <p class="text-xl text-gray-300 mb-8">Passagem pela arquitetura e simulação do ciclo integral através dos 3 Perfils Funcionais.</p>
+                <div class="inline-flex gap-4">
+                    <div class="px-4 py-2 border border-blue-500/50 bg-blue-500/10 rounded-lg text-blue-200 text-sm font-mono tracking-widest">Administrador</div>
+                    <div class="px-4 py-2 border border-purple-500/50 bg-purple-500/10 rounded-lg text-purple-200 text-sm font-mono tracking-widest">Professor</div>
+                    <div class="px-4 py-2 border border-green-500/50 bg-green-500/10 rounded-lg text-green-200 text-sm font-mono tracking-widest">Aluno</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Conclusão -->
+        <section class="slide">
+            <div class="glass-panel rounded-3xl p-16 w-[90%] max-w-5xl text-center">
+                <h2 class="text-4xl font-bold mb-8 neon-text">Balanço e Considerações Finais</h2>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-10 text-center italic">
+                    "Criar o Looma foi um grande desafio. Aprendi a juntar várias tecnologias práticas — como o backend em Python, o design web e a ligação com a Inteligência Artificial — num só projeto a funcionar de início ao fim."
+                </p>
+                <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-2xl mb-12 text-left">
+                    <h3 class="text-lg font-bold text-white mb-2">O Futuro</h3>
+                    <p class="text-sm text-purple-200">Vislumbro em iteração futura a adição de Suportes de Analise Preditiva (alertando o professor <i>antes</i> das quedas de aproveitamento graves) e compatibilidade plena PWA nativa offline.</p>
+                </div>
+                <div class="w-32 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto mb-10 rounded-full"></div>
+                <h3 class="text-3xl font-bold text-white mb-2">Gratos pela Atenção Disponibilizada!</h3>
+                <p class="text-lg text-gray-500 uppercase tracking-widest font-bold">Espaço Aberto para Arguição</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Interface JavaScript -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slide-counter');
+
+        function updateSlide() {
+            slides.forEach((s, i) => {
+                s.classList.remove('active');
+                if (i === currentSlide) {
+                    s.classList.add('active');
+                }
+            });
+            // Update counter using standard slides calculation
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        // Initialize presentation safely on document load (recompiles correctly initially)
+        updateSlide();
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
